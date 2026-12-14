@@ -1,6 +1,5 @@
 extern crate rand;
 use std::io;
-use std::process;
 use std::cmp::Ordering;
 use rand::Rng;
 
@@ -22,16 +21,16 @@ fn main() {
             .expect("Error reading line");
 
         // Parse user input as integer
-        let user_guess_num = match user_guess.trim().parse::<i32>() {
+        let user_guess: u32 = match user_guess.trim().parse() {
             Ok(n) => n,
             Err(e) => {
                 println!("Failed to parse: {}", e);
-                process::exit(1);
+                continue;
             }
         };
 
         // compare
-        match user_guess_num.cmp(&secret_number){
+        match user_guess.cmp(&secret_number){
             Ordering::Equal => {
                 println!("You nailed it!");
                 is_found = true;
