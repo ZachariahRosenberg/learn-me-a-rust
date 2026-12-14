@@ -1,3 +1,4 @@
+![Rust Logo](assets/rust-logo.svg)
 # The Rust Programming Language
 
 This repo is a personal follow along of the exercises and projects found in the book [The Rust Programming Language](https://nostarch.com/rust-programming-language-3e).
@@ -30,4 +31,12 @@ _________________
 Please enter a guess:
 ```
 
+## Rust documentation
 
+To use the built-in cargo docs, enter a chapter directory and run `cargo doc --open`:
+
+```
+cd ch2 && cargo doc --open
+```
+
+This will include docs for external dependencies, such as `rand`
