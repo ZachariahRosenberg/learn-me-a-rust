@@ -1,6 +1,7 @@
 extern crate rand;
 use std::io;
 use std::process;
+use std::cmp::Ordering;
 use rand::Rng;
 
 fn main() {
@@ -8,10 +9,9 @@ fn main() {
     println!("_________________");
 
     // Generate random number
-    let random_number = rand::thread_rng().gen_range(1, 101); 
+    let secret_number = rand::thread_rng().gen_range(1, 101); 
 
     let mut is_found = false;
-
     while !is_found {
 
         // Ask user for input guess
@@ -31,13 +31,13 @@ fn main() {
         };
 
         // compare
-        if user_guess_num == random_number {
-            println!("You nailed it!");
-            is_found = true;
-        } else if user_guess_num < random_number {
-            println!("Too low");
-        } else {
-            println!("Too high");
+        match user_guess_num.cmp(&secret_number){
+            Ordering::Equal => {
+                println!("You nailed it!");
+                is_found = true;
+            },
+            Ordering::Greater => println!("Too high"),
+            Ordering::Less => println!("Too low")
         }
     }
 
