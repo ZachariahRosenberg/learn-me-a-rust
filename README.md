@@ -1,0 +1,33 @@
+# The Rust Programming Language
+
+This repo is a personal follow along of the exercises and projects found in the book [The Rust Programming Language](https://nostarch.com/rust-programming-language-3e).
+
+Each chapter is organized as its own `rust crate`. To use, change into a specific chapter directory and run `cargo run`. 
+
+## Example
+
+To run the guessing game from Chapter 2:
+
+```
+# Clone repo if haven't done so
+git clone https://github.com/ZachariahRosenberg/learn-me-a-rust
+
+# Enter ch2 directory
+cd learn-me-a-rust/ch2
+
+# Run program
+cargo run
+```
+
+Output:
+
+```
+Compiling ch2 v0.1.0 (/Users/YOU/learn-me-a-rust/starch-textbook-exercises/ch2)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s
+     Running `target/debug/ch2`
+Guessing game!
+_________________
+Please enter a guess:
+```
+
+
