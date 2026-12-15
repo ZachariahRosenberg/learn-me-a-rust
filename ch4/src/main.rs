@@ -1,3 +1,5 @@
+use std::io;
+
 // ch4 covers value ownership
 
 fn main() {
@@ -22,6 +24,23 @@ fn main() {
     let mut s4 = String::from("Dobar Dan");
     borrows_and_mutates_value(&mut s4);
     println!("{}", s4); // prints out mutated value of s4
+
+    println!("-----");
+
+    // Now the chapter goes into slices
+    println!("Please enter a string");
+    let mut user_guess = String::new();
+    io::stdin()
+        .read_line(&mut user_guess)
+        .expect("Error reading line");
+    let str_slice = first_word_in_string(&user_guess);
+    println!("First word: {}", str_slice);
+
+    // If the below println is uncommented, this breaks, since str_slice is an immutable ref to original user_guess
+    user_guess = String::from("new value");
+    // println!("Updated slizzle: {}", str_slice); //<-- will break!
+
+
 }
 
 fn takes_ownership(s: String){
@@ -42,5 +61,21 @@ fn borrows_value(s: &String) -> String {
 
 fn borrows_and_mutates_value(s: &mut String) {
     s.push_str(" -- mutated!");
+}
+
+fn first_word_in_string(s: &str) -> &str {
+    // Why return a string slice?
+    // This ties the reference to the original string, so if `s` gets mutated, this references stays updated
+
+    // convert string s into iterable bytes
+    let s_bytes = s.as_bytes();
+
+    for (i, &item) in s_bytes.iter().enumerate(){
+        if item == b' '{
+            return &s[..i];
+        }
+    }
+
+    &s[..] //returns a slice of the whole string
 }
 
