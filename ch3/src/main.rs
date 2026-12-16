@@ -3,11 +3,11 @@
 // Q1: create fahrenheit <--> celsius converter
 
 fn f_to_c(f_temp: f64) -> f64 {
-    (f_temp - 32.) * (5./9.)
+    (f_temp - 32.) * (5. / 9.)
 }
 
 fn c_to_f(c_temp: f64) -> f64 {
-    c_temp * (9./5.) + 32.
+    c_temp * (9. / 5.) + 32.
 }
 
 fn convert_temp(temp: f64, starting_unit: &str) -> Result<f64, String> {
@@ -24,16 +24,15 @@ fn convert_temp(temp: f64, starting_unit: &str) -> Result<f64, String> {
 
 // Q2: Fibonacci
 fn nth_fibonacci(n: u64) -> u64 {
-
     if n == 0 {
         return 0;
     }
 
-    let mut values = vec![0u64,1];
+    let mut values = vec![0u64, 1];
 
-    for i in 1..n{
+    for i in 1..n {
         let idx = i as usize;
-        let new_value = values[idx] + values[idx-1];
+        let new_value = values[idx] + values[idx - 1];
         values.push(new_value);
     }
 

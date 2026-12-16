@@ -8,7 +8,7 @@ fn main() {
     //println!("{}", s1); WON'T COMPILE! s1 has been dropped
 
     println!("-----");
-    
+
     let s1 = String::from("Buongiorno");
     let s1 = takes_and_gives_back_ownership(s1); // s1 redeclared, since it is dropped
     println!("{}", s1); // prints out s1
@@ -39,11 +39,9 @@ fn main() {
     // If the below println is uncommented, this breaks, since str_slice is an immutable ref to original user_guess
     user_guess = String::from("new value");
     // println!("Updated slizzle: {}", str_slice); //<-- will break!
-
-
 }
 
-fn takes_ownership(s: String){
+fn takes_ownership(s: String) {
     println!("I'll take that: {}", s);
     // no return, s is consumed and dropped
 }
@@ -70,12 +68,11 @@ fn first_word_in_string(s: &str) -> &str {
     // convert string s into iterable bytes
     let s_bytes = s.as_bytes();
 
-    for (i, &item) in s_bytes.iter().enumerate(){
-        if item == b' '{
+    for (i, &item) in s_bytes.iter().enumerate() {
+        if item == b' ' {
             return &s[..i];
         }
     }
 
     &s[..] //returns a slice of the whole string
 }
-

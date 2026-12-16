@@ -1,18 +1,17 @@
 extern crate rand;
-use std::io;
-use std::cmp::Ordering;
 use rand::Rng;
+use std::cmp::Ordering;
+use std::io;
 
 fn main() {
     println!("Guessing game!");
     println!("_________________");
 
     // Generate random number
-    let secret_number = rand::thread_rng().gen_range(1, 101); 
+    let secret_number = rand::thread_rng().gen_range(1, 101);
 
     let mut is_found = false;
     while !is_found {
-
         // Ask user for input guess
         println!("Please enter a guess:");
         let mut user_guess = String::new();
@@ -30,14 +29,13 @@ fn main() {
         };
 
         // compare
-        match user_guess.cmp(&secret_number){
+        match user_guess.cmp(&secret_number) {
             Ordering::Equal => {
                 println!("You nailed it!");
                 is_found = true;
-            },
+            }
             Ordering::Greater => println!("Too high"),
-            Ordering::Less => println!("Too low")
+            Ordering::Less => println!("Too low"),
         }
     }
-
 }
