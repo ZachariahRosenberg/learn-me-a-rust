@@ -10,7 +10,7 @@ fn fun_with_vectors() {
 
     // let ref_to_v = &v1[0]; // these creates an immutable ref
     v1.push(5); // which makes this operation illegal!
-                // println!("{}", ref_to_v); // above op only breaks if we re-use ref_to_v
+    // println!("{}", ref_to_v); // above op only breaks if we re-use ref_to_v
 
     let ref_to_v1 = v1.get(4);
 
@@ -85,10 +85,78 @@ fn getting_hashy() {
 
 fn q1() {
     // given a list of integers, use a vector and return the median and mode of the list
+
+    fn median(v: &Vec<i64>) -> f64 {
+        if v.len() < 1 {
+            return 0.;
+        }
+
+        // copy vec so we can sort
+        let mut v_copy = v.clone();
+        v_copy.sort();
+
+        let vector_len = v_copy.len();
+        match vector_len % 2 {
+            0 => return (v_copy[(vector_len / 2) - 1] + v_copy[vector_len / 2]) as f64 / 2.,
+            _ => return v_copy[(vector_len - 1) / 2] as f64, // Integer division automatically rounds down, but for clarity...
+        }
+    }
+
+    fn mode(v: &Vec<i64>) -> i64 {
+        let mut number_count = HashMap::new();
+        for i in v {
+            let count = number_count.entry(i).or_insert(0);
+            *count += 1;
+        }
+
+        let mut highest_count = 0;
+        let mut highest_key = 0;
+
+        for (k, v) in number_count {
+            if v > highest_count {
+                highest_count = v;
+                highest_key = *k;
+            }
+        }
+
+        return highest_key;
+    }
+
+    println!("Median: {}", median(&vec![5, 1, 4, 2, 10, 15, 6, 3])); // Median: 4.5
+    println!(
+        "Mode: {}",
+        mode(&vec![1, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4])
+    ); // Mode: 2
 }
 
 fn q2() {
     // convert strings to pig latin
+
+    fn is_vowel(c: &char) -> bool {
+        let vowels = ['a', 'e', 'i', 'o', 'u', 'y'];
+        return vowels.contains(&c);
+    }
+
+    fn pigify(word: &String) -> String {
+        let word_chars: Vec<char> = word.chars().collect();
+        if let Some(s) = word_chars.get(0) {
+            if is_vowel(&s) {
+                return format!("{word}-hey");
+            } else {
+                let first_half: String = word_chars[1..].iter().collect();
+                return format!("{first_half}-{s}ay");
+            }
+        }
+
+        return word.clone();
+    }
+
+    let original_word = "porsche".to_string();
+    println!(
+        "Pig latin converter: {} -> {}",
+        original_word,
+        pigify(&original_word)
+    );
 }
 
 fn q3() {
@@ -103,4 +171,8 @@ fn main() {
     string_stuff();
     println!("-=-------");
     getting_hashy();
+
+    q1();
+    println!("-=-------");
+    q2();
 }
