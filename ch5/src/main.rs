@@ -25,6 +25,44 @@ impl Rectangle {
     }
 }
 
+// Rust does not have constructors, like __init__
+// instead, Rust relies on private/public methods
+
+struct User {
+    pub username: String, // public property
+    id: i32,              // private property - caller can NOT set this value directly
+}
+
+// There is no way to instantiate the above struct from a caller, since ID is not `Option`
+// but there is no way to set the value outside the below `new` method
+
+impl User {
+    // by convention, have a method `new`
+    pub fn new(username: String) -> Self {
+        Self { username, id: 123 }
+    }
+
+    // getter method
+    pub fn id(&self) -> i32 {
+        self.id
+    }
+}
+
+// if all properties are public, it is still possible to restrict direct instantiation using attribute #[non_exhaustive]
+#[non_exhaustive]
+struct PublicUser {
+    pub username: String,
+    pub id: i32,
+}
+
+impl PublicUser {
+    pub fn new(username: String) -> Self {
+        Self { username, id: 321 }
+    }
+
+    // id getter not necessary
+}
+
 fn main() {
     let s = Rectangle::create_square(5.);
     println!("Our square: {:#?}", s);
@@ -79,4 +117,10 @@ fn main() {
             "can't"
         }
     );
+
+    let u = User::new(String::from("user1"));
+    println!("User 1: {} with id: {}", u.username, u.id());
+
+    let u2 = PublicUser::new(String::from("user2"));
+    println!("User 2: {} with id: {}", u2.username, u2.id);
 }
