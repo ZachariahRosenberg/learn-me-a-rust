@@ -255,7 +255,7 @@ fn good_traits() {
     }
 }
 
-fn main() {
+pub fn run() {
     too_generic();
     good_traits();
 }

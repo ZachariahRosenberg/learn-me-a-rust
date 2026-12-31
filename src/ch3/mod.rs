@@ -39,7 +39,7 @@ fn nth_fibonacci(n: u64) -> u64 {
     values.pop().expect("Out of range")
 }
 
-fn main() {
+pub fn run() {
     let q1 = convert_temp(210.2, "f").unwrap();
     println!("Q1: {}", q1);
 

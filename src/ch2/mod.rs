@@ -3,7 +3,7 @@ use rand::Rng;
 use std::cmp::Ordering;
 use std::io;
 
-fn main() {
+fn start_guessing_game() {
     println!("Guessing game!");
     println!("_________________");
 
@@ -38,4 +38,8 @@ fn main() {
             Ordering::Less => println!("Too low"),
         }
     }
+}
+
+pub fn run() {
+    start_guessing_game();
 }

@@ -63,7 +63,7 @@ impl PublicUser {
     // id getter not necessary
 }
 
-fn main() {
+pub fn run() {
     let s = Rectangle::create_square(5.);
     println!("Our square: {:#?}", s);
     println!("Square area: {}", s.area());

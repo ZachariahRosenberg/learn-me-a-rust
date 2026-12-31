@@ -44,7 +44,9 @@ fn fun_with_enums() {
     println!("x + y = {}", safe_add(x, y));
 
     // alt check option, using `if let`
-    if let Some(safe_x) = x &&  let Some(safe_y) = y {
+    if let Some(safe_x) = x
+        && let Some(safe_y) = y
+    {
         println!("x + y = {}", safe_x + safe_y);
     }
 
@@ -55,12 +57,10 @@ fn fun_with_enums() {
         return;
     };
 
-    println!("value of safe_x + 1 = {}", safe_x+1.); // safe_x has been declared and is usable
+    println!("value of safe_x + 1 = {}", safe_x + 1.); // safe_x has been declared and is usable
 }
 
-
 fn distinction_enums_structs() {
-
     // If Structs and Enums in rust allow for a collection of fields and methods, what is the difference?
     // Structs are largely an AND, whereas Enums are defined as an exclusive OR
 
@@ -88,7 +88,10 @@ fn distinction_enums_structs() {
         rejection_reason: Some(String::from("Insufficient DSCR")),
     };
 
-    println!("Our loan is {:?} with an amount {:?}", loan.status, loan.approved_amount); //Our loan is Approved with an amount None!
+    println!(
+        "Our loan is {:?} with an amount {:?}",
+        loan.status, loan.approved_amount
+    ); //Our loan is Approved with an amount None!
 
     // The above is valid Rust code, but allows a loan to be status approved with no amount and a rejection reason! Struct is an AND
     // Instead, what if we defined underwriting as an enum?
@@ -97,35 +100,41 @@ fn distinction_enums_structs() {
     enum UnderwritingEnum {
         Pending,
         InProgress {
-            underwriter: String
+            underwriter: String,
         },
         Approved {
             underwriter: String,
-            approved_amount: f64
+            approved_amount: f64,
         },
         Rejected {
             underwriter: String,
-            rejection_reason: String
-        }
+            rejection_reason: String,
+        },
     }
 
     // We cannot construct an approved loan without an approved amount. Make illegal states unrepresentable!
     let new_loan = UnderwritingEnum::Approved {
         underwriter: String::from("McUnderwriterFace"),
-        approved_amount: 30_000.0// None creates an error!
+        approved_amount: 30_000.0, // None creates an error!
     };
 
     match new_loan {
-        UnderwritingEnum::Approved { approved_amount, .. } => println!("Our new loan was approved with an amount {}", approved_amount),
-        UnderwritingEnum::Rejected { rejection_reason, .. } => println!("Our new loan was rejected because {}", rejection_reason),
-        _ => println!("Our loan hasn't been approved yet")
+        UnderwritingEnum::Approved {
+            approved_amount, ..
+        } => println!(
+            "Our new loan was approved with an amount {}",
+            approved_amount
+        ),
+        UnderwritingEnum::Rejected {
+            rejection_reason, ..
+        } => println!("Our new loan was rejected because {}", rejection_reason),
+        _ => println!("Our loan hasn't been approved yet"),
     }
 
     // We cannot provide a rejection reason for an approved loan. Neither is representable by our type.
-
 }
 
-fn main() {
+pub fn run() {
     fun_with_enums();
     distinction_enums_structs();
 }

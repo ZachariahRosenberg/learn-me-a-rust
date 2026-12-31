@@ -39,7 +39,7 @@ fn last_char_of_first_line(text: &str) -> Option<char> {
     text.lines().next()?.chars().last()
 }
 
-fn main() {
+pub fn run() {
     let curr_path = env::current_dir().unwrap();
     println!("The current directory is {}", curr_path.display());
 

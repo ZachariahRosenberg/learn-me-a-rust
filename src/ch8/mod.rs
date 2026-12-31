@@ -165,7 +165,7 @@ fn q3() {
     // then let a user retrieve a list of all people, by department or overall, sorted alphabetically
 }
 
-fn main() {
+pub fn run() {
     fun_with_vectors();
     println!("-=-------");
     string_stuff();
