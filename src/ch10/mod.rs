@@ -10,10 +10,10 @@ struct Point<T> {
 }
 
 // This is just as valid:
-struct AnotherPoint<MyTp, U> {
-    x: MyTp,
-    y: U, // U and MyTp can still be the same type, such as i32, but thy do not have to be
-}
+// struct AnotherPoint<MyTp, U> {
+//     x: MyTp,
+//     y: U, // U and MyTp can still be the same type, such as i32, but thy do not have to be
+// }
 
 impl<T> Point<T> {
     // woah, why the double above?
@@ -247,10 +247,12 @@ fn good_traits() {
 
     for option in loan_options {
         println!(
-            "{} -- DSCR: {:.2}x | LTV: {:.1}%",
+            "{} -- DSCR: {:.2}x | LTV: {:.1}% | NOI: ${:.2} | Pmt: ${:.2}",
             option.name(),
             option.dscr(),
-            option.ltv() * 100.0
+            option.ltv() * 100.0,
+            option.noi(),
+            option.debt_service()
         );
     }
 }

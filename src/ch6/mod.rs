@@ -37,6 +37,27 @@ fn fun_with_enums() {
     let c1 = Coin::Quarter;
     println!("Value of coin is {}", c1.value());
 
+    let c2 = Coin::Penny;
+    println!("Value of coin is {}", c2.value());
+
+    let purse = vec![
+        Coin::Penny,
+        Coin::Quarter,
+        Coin::Dime,
+        Coin::Nickel,
+        Coin::Quarter,
+    ];
+
+    fn add_it_up(purse: Vec<Coin>) -> f32 {
+        let mut amount = 0.;
+        for coin in purse {
+            amount += coin.value()
+        }
+        amount
+    }
+
+    println!("Total: {:.2}", add_it_up(purse));
+
     // Practice with null values
     let x: Option<f64> = None; //Some(4.);
     let y = Some(5.); // Also results in a type of Option<f64>
@@ -67,6 +88,7 @@ fn distinction_enums_structs() {
     // Example
 
     #[derive(Debug)]
+    #[allow(dead_code)]
     enum Status {
         Pending,
         InProgress,
@@ -74,6 +96,7 @@ fn distinction_enums_structs() {
         Rejected,
     }
 
+    #[allow(dead_code)]
     struct Underwriting {
         status: Status,
         underwriter: Option<String>,
@@ -97,6 +120,7 @@ fn distinction_enums_structs() {
     // Instead, what if we defined underwriting as an enum?
 
     #[derive(Debug)]
+    #[allow(dead_code)]
     enum UnderwritingEnum {
         Pending,
         InProgress {

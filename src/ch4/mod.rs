@@ -65,14 +65,14 @@ pub fn run() {
 
     // Now the chapter goes into slices
     println!("Please enter a string");
-    let mut user_guess = String::new();
+    let mut user_input = String::new();
     io::stdin()
-        .read_line(&mut user_guess)
+        .read_line(&mut user_input)
         .expect("Error reading line");
-    let str_slice = first_word_in_string(&user_guess);
+    let str_slice = first_word_in_string(&user_input);
     println!("First word: {}", str_slice);
 
-    // If the below println is uncommented, this breaks, since str_slice is an immutable ref to original user_guess
-    user_guess = String::from("new value");
+    // If the below println is uncommented, this breaks, since str_slice is an immutable ref to original user_input
+    // user_input = String::from("new value");
     // println!("Updated slizzle: {}", str_slice); //<-- will break!
 }

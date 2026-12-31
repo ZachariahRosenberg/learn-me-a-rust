@@ -3,6 +3,7 @@ use std::env;
 use std::fs::File;
 use std::io::{self, Read};
 
+#[allow(dead_code)]
 fn read_username_from_file(path: &str) -> Result<String, io::Error> {
     let mut username_file = match File::open(path) {
         Ok(f) => f,
@@ -48,4 +49,10 @@ pub fn run() {
         Ok(f) => println!("Success: {}", f),
         Err(e) => println!("Err: {}", e),
     }
+
+    let example_string = String::from("this is my sentence.\nthere are, well, sentences");
+    println!(
+        "last char of first line: {}",
+        last_char_of_first_line(&example_string).unwrap()
+    );
 }

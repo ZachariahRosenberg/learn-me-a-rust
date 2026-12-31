@@ -159,6 +159,7 @@ fn q2() {
     );
 }
 
+#[allow(dead_code)]
 fn q3() {
     // using a hash map and vectors, create a text interface to allow a user to add
     // employee names to a department in a company, i.e. "Add Sally to Engineering"
