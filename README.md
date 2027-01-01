@@ -5,6 +5,8 @@ This repo is a personal follow along of the exercises and projects found in the 
 
 Each chapter is organized as its own `rust crate`. To use, change into a specific chapter directory and run `cargo run`. 
 
+*Note: this repo is just for learning. Much of the code, such as tests, structs are not implemented optimally, but either follow along the book or are just for learning purposes. In short - this is not how one should actually write rust.*
+
 ## Example
 
 To run the guessing game from Chapter 2:
